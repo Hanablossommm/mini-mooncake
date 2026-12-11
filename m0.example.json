@@ -1,0 +1,7 @@
+{
+  "model": "/path/to/Qwen3-0.6B",
+  "max_model_len": 512,
+  "max_num_batched_tokens": 1024,
+  "max_num_seqs": 8,
+  "gpu_memory_utilization": 0.85
+}

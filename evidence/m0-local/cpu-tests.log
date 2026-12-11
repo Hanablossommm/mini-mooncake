@@ -1,0 +1,13 @@
+test_fragment_boundaries_and_invalid_batch (test_m0.M0Test.test_fragment_boundaries_and_invalid_batch) ... 127.0.0.1 - - [28/Nov/2026 10:48:06] code 400, message Bad Request
+127.0.0.1 - - [28/Nov/2026 10:48:06] "POST /generate HTTP/1.1" 400 -
+127.0.0.1 - - [28/Nov/2026 10:48:06] "POST /generate HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 10:48:06] "POST /generate HTTP/1.1" 200 -
+ok
+test_verifier_saves_concurrent_streams (test_m0.M0Test.test_verifier_saves_concurrent_streams) ... 127.0.0.1 - - [28/Nov/2026 10:48:07] "POST /generate HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 10:48:07] "POST /generate HTTP/1.1" 200 -
+ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.026s
+
+OK

@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mini-mooncake"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = ["torch>=2.4", "triton>=3", "transformers>=4.51,<5", "flash-attn", "xxhash", "numpy", "safetensors", "tqdm"]
+
+[tool.setuptools]
+package-dir = {nanovllm = "."}
+packages = ["nanovllm", "nanovllm.engine", "nanovllm.layers", "nanovllm.models", "nanovllm.utils"]
