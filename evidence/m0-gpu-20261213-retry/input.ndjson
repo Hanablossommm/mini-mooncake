@@ -1,0 +1,9 @@
+{"id": "eos", "token_ids": [151644, 872, 198, 20841, 448, 6896, 10402, 323, 4302, 770]}
+{"id": "one", "text": "The capital of "}
+{"id": "concurrent", "text": "Continue the numbers: 1, 2"}
+{"id": "eos", "token_ids": [13, 151645, 198, 151644, 77091, 198, 151667, 271, 151668, 271]}
+{"id": "one", "text": "France is"}
+{"id": "concurrent", "text": ", 3,"}
+{"id": "one", "end": true, "max_tokens": 1, "ignore_eos": true}
+{"id": "concurrent", "end": true, "max_tokens": 12, "ignore_eos": true}
+{"id": "eos", "end": true, "max_tokens": 64}

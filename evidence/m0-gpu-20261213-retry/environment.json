@@ -1,0 +1,56 @@
+{
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "python": "3.12.15 (main, Oct 13 2026, 16:52:04) [GCC 15.3.0]",
+  "packages": {
+    "torch": "2.15.0+cu132",
+    "triton": "3.9.0",
+    "transformers": "4.56.0",
+    "flash-attn": "2.6.3+cu132torch2.15",
+    "xxhash": "4.1.0",
+    "numpy": "2.3.5",
+    "safetensors": "0.8.0",
+    "tqdm": "4.70.1"
+  },
+  "cuda_visible_devices": "0",
+  "started_unix_ns": 1797136937692278064,
+  "devices": [
+    {
+      "name": "NVIDIA GeForce RTX 3060 Laptop GPU",
+      "memory_bytes": 6441926656,
+      "capability": [
+        8,
+        6
+      ]
+    }
+  ],
+  "nvidia_smi": {
+    "returncode": 0,
+    "stdout": "GPU 0: NVIDIA GeForce RTX 3060 Laptop GPU (UUID: GPU-d3fa369a-bf75-b5cc-1464-1d26cfbf5719)\n",
+    "stderr": ""
+  },
+  "torch_cuda": "13.2",
+  "source_sha256": {
+    "__init__.py": "b10728235d223388132dc7cd8343c94cdbe51d6503cdbe4995d2d43b19f533ed",
+    "config.py": "6c874d13518549006fbae0d90ba8643a59b1601b73ce3a8e7420a1c809310f8b",
+    "engine/block_manager.py": "81770a73987c463a3c74ad54789abbc6a480e8c717c1e6bef7ff62b2b4b02556",
+    "engine/llm_engine.py": "327e551cb9bed56b623427a08032749742a984e34701257e0077934715bc5598",
+    "engine/model_runner.py": "1e3764f12514dad51fa3f81efa4ee0a7d63fdfc6037e146e5d22779671705d54",
+    "engine/scheduler.py": "e076795efa2a72a836ec171b258163f3ab6ac045a188d632000668bab4a9e3e0",
+    "engine/sequence.py": "700dbd8d852a1675eb71cd5ff01c3ddfb6cad526b8f66de3367c78ff6f0a1ef0",
+    "layers/activation.py": "13d88b460e7610df28c6a7c719dd8bf21c5c59ae0f85c94d505d499215618a82",
+    "layers/attention.py": "00c2f52cd428bc2f82ff90ef8cbc96b0959a225daaeb035e9e0eaf63a85bfbba",
+    "layers/embed_head.py": "e823fbd0a1eb9d64a90e93ade7d32f32235f0039bafc97d367d92a8ee06b3d0f",
+    "layers/layernorm.py": "a661fc4eeef736f29308c736da7d91cbc9d896d662c990a3f887dc6f6c8d7169",
+    "layers/linear.py": "aacc4796efda1ababd94aad87888c364a92f2926a7a8fdf533b8b642e2f28483",
+    "layers/rotary_embedding.py": "5d9c3abee56f7587e694ef8f6e69f1128e655005d81978e40116f8066dbb57bd",
+    "layers/sampler.py": "cf80449a0961c4da6a086632ef46d9e74c4cad6e5ba18ce498119626c39be58a",
+    "llm.py": "ffe74fe7f64ba5169471a17596757b8d8f309e75f4db7040ac41b84db2e38179",
+    "m0_client.py": "9a0a3bbc5badb81cc75e22650003aafaeb786cb31d65627acc2de763c1c412fe",
+    "m0_server.py": "35be20166aa178adc0418a09f3be68fc71eccc6fa0b1b0896e5f0b92c3212ea1",
+    "m0_verify.py": "7700de63a76fd785ef927bd06bc07c41fcee8ba6b3c783eae18a5aa8133f51ce",
+    "models/qwen3.py": "2f50da27c7de07882a6236cc7ef1df68d2cafeb0aa4c11167936369f9216de75",
+    "sampling_params.py": "9b4c8b8f770f7626a938834793a2dbc72f646ed6227f38a2683d9b4165b42046",
+    "utils/context.py": "4851624d992f74dd6b2e11d2ecc8e39e86f8c590d9e6c3c8a6fab6e422a568d9",
+    "utils/loader.py": "29d4b6c38a8356ad31f8858b1a14e893d7703cd3d5e32f86b0dc9ab3fb866e99"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "online_clients": 2,
+  "matched_tokens_per_client": 15,
+  "cases": [
+    "eos",
+    "one",
+    "concurrent"
+  ]
+}

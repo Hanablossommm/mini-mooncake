@@ -1,0 +1,70 @@
+[
+  {
+    "id": "eos",
+    "token_ids": [
+      151644,
+      872,
+      198,
+      20841,
+      448,
+      6896,
+      10402,
+      323,
+      4302,
+      770,
+      13,
+      151645,
+      198,
+      151644,
+      77091,
+      198,
+      151667,
+      271,
+      151668,
+      271
+    ],
+    "sampling": {
+      "temperature": 0,
+      "max_tokens": 64,
+      "ignore_eos": false
+    }
+  },
+  {
+    "id": "one",
+    "token_ids": [
+      785,
+      6722,
+      315,
+      9625,
+      374
+    ],
+    "sampling": {
+      "temperature": 0,
+      "max_tokens": 1,
+      "ignore_eos": true
+    }
+  },
+  {
+    "id": "concurrent",
+    "token_ids": [
+      23526,
+      279,
+      5109,
+      25,
+      220,
+      16,
+      11,
+      220,
+      17,
+      11,
+      220,
+      18,
+      11
+    ],
+    "sampling": {
+      "temperature": 0,
+      "max_tokens": 12,
+      "ignore_eos": true
+    }
+  }
+]

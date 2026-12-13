@@ -1,0 +1,16 @@
+{"started_ns": 5842534395226}
+{"id": "eos", "index": 0, "token_id": 3925, "finish_reason": null, "received_ns": 5846737432594, "ttft_ns": 4203037368, "inter_token_ns": null}
+{"id": "one", "index": 0, "token_id": 12095, "finish_reason": "length", "received_ns": 5846737697495, "ttft_ns": 4203302269, "inter_token_ns": null}
+{"id": "concurrent", "index": 0, "token_id": 220, "finish_reason": null, "received_ns": 5846737776306, "ttft_ns": 4203381080, "inter_token_ns": null}
+{"id": "eos", "index": 1, "token_id": 151645, "finish_reason": "eos", "received_ns": 5846770923230, "ttft_ns": null, "inter_token_ns": 33490636}
+{"id": "concurrent", "index": 1, "token_id": 19, "finish_reason": null, "received_ns": 5846771131057, "ttft_ns": null, "inter_token_ns": 33354751}
+{"id": "concurrent", "index": 2, "token_id": 11, "finish_reason": null, "received_ns": 5846814365775, "ttft_ns": null, "inter_token_ns": 43234718}
+{"id": "concurrent", "index": 3, "token_id": 220, "finish_reason": null, "received_ns": 5846855138550, "ttft_ns": null, "inter_token_ns": 40772775}
+{"id": "concurrent", "index": 4, "token_id": 20, "finish_reason": null, "received_ns": 5846889572249, "ttft_ns": null, "inter_token_ns": 34433699}
+{"id": "concurrent", "index": 5, "token_id": 11, "finish_reason": null, "received_ns": 5846923081121, "ttft_ns": null, "inter_token_ns": 33508872}
+{"id": "concurrent", "index": 6, "token_id": 220, "finish_reason": null, "received_ns": 5846958490298, "ttft_ns": null, "inter_token_ns": 35409177}
+{"id": "concurrent", "index": 7, "token_id": 21, "finish_reason": null, "received_ns": 5846994968931, "ttft_ns": null, "inter_token_ns": 36478633}
+{"id": "concurrent", "index": 8, "token_id": 11, "finish_reason": null, "received_ns": 5847030262965, "ttft_ns": null, "inter_token_ns": 35294034}
+{"id": "concurrent", "index": 9, "token_id": 220, "finish_reason": null, "received_ns": 5847068703262, "ttft_ns": null, "inter_token_ns": 38440297}
+{"id": "concurrent", "index": 10, "token_id": 22, "finish_reason": null, "received_ns": 5847105042944, "ttft_ns": null, "inter_token_ns": 36339682}
+{"id": "concurrent", "index": 11, "token_id": 11, "finish_reason": "length", "received_ns": 5847138738413, "ttft_ns": null, "inter_token_ns": 33695469}
