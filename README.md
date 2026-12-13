@@ -1,5 +1,7 @@
 # Mini Mooncake M0
 
+各阶段的代码改动、验收命令与实测结果见 [版本记录](docs/versions/README.md)。
+
 M0 使用一张可见 CUDA GPU、贪心解码（`temperature=0`）和 eager 模式。在线与离线验收使用相同模型、配置、请求顺序和批次边界。M0 关闭前缀缓存，使重复请求的预填充形状一致。原离线入口仍支持非零温度采样。
 
 ## 单卡验收
@@ -37,3 +39,20 @@ python -m nanovllm.m0_client input.ndjson tokens.ndjson
 响应每行包含 `id`、从 0 开始的 `index`、`token_id` 和 `finish_reason`（`null`、`eos` 或 `length`）。终止 token 也包含在输出中。客户端同步记录单调时钟的 `received_ns`，首 token 的 `ttft_ns` 从开始发送 HTTP 请求算起，包含上传和排队。后续 token 的 `inter_token_ns` 以同一请求上一次在客户端读到 token 的时间为基准。
 
 CPU 协议测试可用 `python -m unittest discover -s tests` 运行。
+
+## M1 单卡 KV 交接
+
+M1 在单张 GPU 上用本地脚本一次运行一个请求。Prefill 后打包 prompt 的有效 KV，
+按逻辑页序导入同一 KV 池的另一组物理页，再从首 token 进入 decode。
+达到 EOS 或生成上限的首 token 直接结束请求。M1 使用和 M0 相同的 eager、贪心解码和关闭前缀缓存配置。
+
+沿用已填入本地 Qwen3 模型路径的 M0 配置。上下文上限至少为 260，以覆盖 257 token prompt 和后续 decode。
+
+```sh
+CUDA_VISIBLE_DEVICES=0 python -m nanovllm.m1_verify m0.example.json evidence/m1-gpu
+```
+
+输出目录必须是新目录。脚本用相同输入逐请求比较整合式推理和 KV 交接后的
+完整 token IDs 与结束原因，检查有效 KV 逐元素一致、目的页与源页分离、跨页
+写入和页回收。验收覆盖 255、256、257 token 的 prompt、单 token 终止及 EOS。
+输出包含配置、源文件摘要、各用例的页表、拷贝字节数和对拍结果。

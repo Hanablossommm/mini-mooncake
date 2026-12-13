@@ -57,6 +57,17 @@ class BlockManager:
     def can_allocate(self, seq: Sequence) -> bool:
         return len(self.free_block_ids) >= seq.num_blocks
 
+    def allocate_uncached(self, seq: Sequence, block_ids: list[int]):
+        if seq.block_table or len(block_ids) != seq.num_blocks:
+            raise ValueError("expected one free page per logical block of an unallocated sequence")
+        if len(set(block_ids)) != len(block_ids) or any(
+            not 0 <= block_id < len(self.blocks) or self.blocks[block_id].ref_count != 0
+            for block_id in block_ids
+        ):
+            raise ValueError("destination pages must be distinct and free")
+        for block_id in block_ids:
+            seq.block_table.append(self._allocate_block(block_id).block_id)
+
     def allocate(self, seq: Sequence):
         assert not seq.block_table
         if not self.enable_prefix_cache:

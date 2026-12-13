@@ -1,0 +1,14 @@
+{
+  "engine": {
+    "model": "/home/mu/huggingface/Qwen3-0.6B",
+    "max_model_len": 512,
+    "max_num_batched_tokens": 1024,
+    "max_num_seqs": 8,
+    "gpu_memory_utilization": 0.85,
+    "tensor_parallel_size": 1,
+    "enforce_eager": true,
+    "enable_prefix_cache": false,
+    "kvcache_block_size": 256
+  },
+  "eos_prompt": "Reply with exactly OK and nothing else."
+}

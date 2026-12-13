@@ -1,0 +1,33 @@
+{
+  "prompt_token_ids": [
+    785,
+    6722,
+    315,
+    9625,
+    374
+  ],
+  "sampling": {
+    "temperature": 0,
+    "max_tokens": 1,
+    "ignore_eos": true
+  },
+  "baseline": {
+    "token_ids": [
+      12095
+    ],
+    "finish_reason": "length"
+  },
+  "handoff": {
+    "token_ids": [
+      12095
+    ],
+    "finish_reason": "length",
+    "kv_tokens": 0,
+    "packed_bytes": 0,
+    "source_pages": [],
+    "destination_pages": [],
+    "first_decode_pages": [],
+    "kv_equal": null,
+    "free_pages_after": 88
+  }
+}
