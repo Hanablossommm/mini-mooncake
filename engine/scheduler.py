@@ -30,7 +30,9 @@ class Scheduler:
         num_batched_tokens = 0
         while self.waiting and num_seqs < self.max_num_seqs:
             seq = self.waiting[0]
-            if num_batched_tokens + len(seq) > self.max_num_batched_tokens or not self.block_manager.can_allocate(seq):#序列长度超出block pool总长时会卡死
+            if num_batched_tokens + len(seq) > self.max_num_batched_tokens or not self.block_manager.can_allocate(seq):
+                #给当前序列分配block
+                #BUG:序列长度超出block pool总长时会卡死
                 break
             num_seqs += 1
             self.block_manager.allocate(seq)
@@ -56,11 +58,15 @@ class Scheduler:
                 self.block_manager.may_append(seq)
                 scheduled_seqs.append(seq)
         assert scheduled_seqs
-        self.running.extendleft(reversed(scheduled_seqs)) #[1,2,3]被逐个extendleft到running队列 队头就变成了【3，2，1】所以需要吧[3,2,1]逐个加到队头
+        self.running.extendleft(reversed(scheduled_seqs))
+        #[1,2,3]被逐个extendleft到running队列 队头就变成了【3，2，1】
+        # 所以需要把[3,2,1]逐个加到队头 这样队列里的顺序就是[1,2,3]
         return scheduled_seqs, False
 
     def preempt(self, seq: Sequence):
-        seq.status = SequenceStatus.WAITING #被抢占的块进入waitting序列 需要重新prefill
+        seq.status = SequenceStatus.WAITING
+        #被抢占的块进入waitting序列 需要重新prefill
+        #清除已经分配的kv cache
         self.block_manager.deallocate(seq)
         self.waiting.appendleft(seq)
 
