@@ -23,6 +23,8 @@ def import_prompt_kv(cache, block_table, packed):
         raise ValueError("incompatible packed KV layout or dtype")
     offset = 0
     for page in _valid_pages(cache, block_table, packed.shape[2]):
+        #返回 destination_pages对应的KV cache物理位置
         end = offset + page.shape[2]
         page.copy_(packed[:, :, offset:end])
+        #把source KV cache拷贝进 destination_pages的KV cache
         offset = end
